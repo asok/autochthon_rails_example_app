@@ -1,9 +1,7 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# Copies the YAML translations (config/locales/*.yml plus those of Rails and
+# the gems) into the database, so the Autochthon admin UI can list and edit
+# them. `bin/setup` runs this once, when it creates the database.
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Re-running it (`bin/rails db:seed`) overwrites edited translations with their
+# YAML text again.
+Rake::Task["autochthon:import"].invoke

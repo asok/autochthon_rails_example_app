@@ -39,5 +39,7 @@ end
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
-  gem "selenium-webdriver"
+  # Drives headless Chrome over CDP. Not selenium: Capybara 3.40's Chrome reset
+  # fails on Chrome 158 (teamcapybara/capybara#2865).
+  gem "cuprite"
 end
