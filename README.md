@@ -1,25 +1,24 @@
-# An example app for using [Autochthon](https://github.com/asok/autochthon)
+# README
 
-Clone it:
+This README would normally document whatever steps are necessary to get the
+application up and running.
 
-```sh
-git clone https://github.com/asok/autochthon_rails_example_app
-```
+Things you may want to cover:
 
-Install:
+* Ruby version
 
-```sh
-bundle install
-```
+* System dependencies
 
-Run it:
+* Configuration
 
-```sh
-bundle exec rails server
-```
+* Database creation
 
-Navigate to: `http://localhost:3000`
+* Database initialization
 
-The autochthon UI is here `http://localhost:3000/autochthon`
+* How to run the test suite
 
+* Services (job queues, cache servers, search engines, etc.)
 
+* Deployment instructions
+
+* ...
