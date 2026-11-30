@@ -11,6 +11,12 @@ gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 
+# Edit I18n translations in the browser. Points at the 1.0 integration branch
+# until autochthon 1.0 is released.
+gem "autochthon", github: "asok/autochthon", branch: "rails-8-upgrade"
+# Store translations in the database (Autochthon's ActiveRecord backend)
+gem "i18n-active_record", "~> 1.4"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
