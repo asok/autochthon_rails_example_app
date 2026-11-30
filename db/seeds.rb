@@ -4,4 +4,6 @@
 #
 # Re-running it (`bin/rails db:seed`) overwrites edited translations with their
 # YAML text again.
+require "rake"
+Rails.application.load_tasks unless Rake::Task.task_defined?("autochthon:import")
 Rake::Task["autochthon:import"].invoke

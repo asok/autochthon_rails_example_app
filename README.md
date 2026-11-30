@@ -7,7 +7,9 @@ are edited in its admin UI, mounted at `/autochthon`.
 ## Run it
 
 You need Ruby 4.1 (`.ruby-version` says `4.1.0`; with chruby, `chruby 4.1.0`).
-Rails 8.1 itself runs on Ruby 3.2 or newer.
+Until Ruby 4.1.0 is released, chruby matches `4.1.0-preview1`; rbenv, asdf and
+mise need an exact version, so edit `.ruby-version` locally or use any Ruby
+3.3+ (the oldest Ruby Autochthon supports).
 
 ```sh
 git clone https://github.com/asok/autochthon_rails_example_app

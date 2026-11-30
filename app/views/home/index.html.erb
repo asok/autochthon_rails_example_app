@@ -5,15 +5,15 @@
 <blockquote id="greeting"><%= t(@greeting_key) %></blockquote>
 
 <% if @greeting_in_database %>
-  <p>
-    It comes from the database. Change it in the
-    <%= link_to "Autochthon admin UI", autochthon_path %>, then reload this page.
-  </p>
+  <p>It comes from the database.</p>
   <%= button_to "Reset to the YAML text", translations_path, method: :delete, params: { key: @greeting_key } %>
 <% else %>
   <p>
     It comes from <code>config/locales/en.yml</code>. Run
-    <code>bin/rails autochthon:import</code> to copy it into the database, then
-    edit it in the <%= link_to "Autochthon admin UI", autochthon_path %>.
+    <code>bin/rails autochthon:import</code> to copy it into the database.
   </p>
 <% end %>
+
+<p>
+  Edit it in the <%= link_to "Autochthon admin UI", autochthon_path %>, then reload this page.
+</p>
