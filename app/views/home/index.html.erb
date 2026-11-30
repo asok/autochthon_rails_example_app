@@ -1,12 +1,19 @@
-<div>
-  <% if I18n.backend.exists?(:en, 'foo.bar') %>
-    Translation for "foo.bar" exists. It's value is "<%= t('foo.bar') %>". You can change it <%= link_to "here", autochthon_path %>
-   </br>
-    Or you can delete it by clicking <%= link_to 'here', translations_path(key: 'foo.bar'), method: :delete %>
-  <% else %>
-    This is a missing translation for "foo.bar" - "<%= t('foo.bar') %>". <- right click on it to add translation.
-   </br>
-   After updating it try refreshing the browser.
-  <% end %>
+<h1><%= t("home.title") %></h1>
 
-</div>
+<p>The text below is the translation <code><%= @greeting_key %></code>:</p>
+
+<blockquote id="greeting"><%= t(@greeting_key) %></blockquote>
+
+<% if @greeting_in_database %>
+  <p>It comes from the database.</p>
+  <%= button_to "Reset to the YAML text", translations_path, method: :delete, params: { key: @greeting_key } %>
+<% else %>
+  <p>
+    It comes from <code>config/locales/en.yml</code>. Run
+    <code>bin/rails autochthon:import</code> to copy it into the database.
+  </p>
+<% end %>
+
+<p>
+  Edit it in the <%= link_to "Autochthon admin UI", autochthon_path %>, then reload this page.
+</p>

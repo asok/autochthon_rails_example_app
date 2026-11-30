@@ -1,7 +1,9 @@
-# This file should contain all the record creation needed to seed the database with its default values.
-# The data can then be loaded with the rake db:seed (or created alongside the db with db:setup).
+# Copies the YAML translations (config/locales/*.yml plus those of Rails and
+# the gems) into the database, so the Autochthon admin UI can list and edit
+# them. `bin/setup` runs this once, when it creates the database.
 #
-# Examples:
-#
-#   cities = City.create([{ name: 'Chicago' }, { name: 'Copenhagen' }])
-#   Mayor.create(name: 'Emanuel', city: cities.first)
+# Re-running it (`bin/rails db:seed`) overwrites edited translations with their
+# YAML text again.
+require "rake"
+Rails.application.load_tasks unless Rake::Task.task_defined?("autochthon:import")
+Rake::Task["autochthon:import"].invoke
