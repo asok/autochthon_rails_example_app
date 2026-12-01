@@ -14,6 +14,7 @@ class ResettingATranslationTest < ActionDispatch::IntegrationTest
 
   test "is refused when the Autochthon authorize hook denies the request" do
     Autochthon.backend.store_translations(:en, { home: { greeting: "Hello from the database" } }, escape: false)
+    authorize = Autochthon.authorize
     Autochthon.authorize = ->(_request) { false }
 
     delete translations_path, params: { key: "home.greeting" }
@@ -21,6 +22,6 @@ class ResettingATranslationTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
     assert Autochthon.backend.exists?(:en, "home.greeting")
   ensure
-    Autochthon.authorize = nil
+    Autochthon.authorize = authorize
   end
 end

@@ -1,3 +1,5 @@
+<% content_for :title, t("home.page_title") %>
+
 <h1><%= t("home.title") %></h1>
 
 <p>The text below is the translation <code><%= @greeting_key %></code>:</p>
@@ -15,5 +17,27 @@
 <% end %>
 
 <p>
-  Edit it in the <%= link_to "Autochthon admin UI", autochthon_path %>, then reload this page.
+  Edit it in the
+  <%= link_to t("home.admin_link"), autochthon_path, id: "admin-link", title: t("home.admin_link_title") %>,
+  then reload this page. Or, in edit mode, click it right here.
 </p>
+
+<%# A form, to show translations that are not clickable text: a placeholder, %>
+<%# the value of a submit button and <option>s. Right-click to edit them. %>
+<section id="newsletter">
+  <h2><%= t("home.newsletter.heading") %></h2>
+  <%= form_with url: root_path, method: :get do |form| %>
+    <%= form.label :email, t("home.newsletter.email_label") %>
+    <%= form.email_field :email, placeholder: t("home.newsletter.email_placeholder") %>
+    <%= form.label :frequency, t("home.newsletter.frequency_label") %>
+    <%= form.select :frequency, [
+          [t("home.newsletter.frequencies.weekly"), "weekly"],
+          [t("home.newsletter.frequencies.monthly"), "monthly"]
+        ] %>
+    <%= form.submit t("home.newsletter.subscribe"), name: nil %>
+  <% end %>
+</section>
+
+<%# Dates are formatted with the date.* keys, which edit mode never annotates %>
+<%# (Autochthon.unannotated_keys), so they render as normal. %>
+<p>Today is <%= l(Date.current, format: :long) %>.</p>

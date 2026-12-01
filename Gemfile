@@ -11,9 +11,10 @@ gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 
-# Edit I18n translations in the browser. Points at the 1.0 integration branch
-# until autochthon 1.0 is released.
-gem "autochthon", github: "asok/autochthon", branch: "rails-8-upgrade"
+# Edit I18n translations in the browser, in an admin page and in context.
+# Points at the 1.1.0 release branch until autochthon 1.1 is released; then
+# switch to: gem "autochthon", "~> 1.1"
+gem "autochthon", github: "asok/autochthon", branch: "issue-19-release-1-1-0"
 # Store translations in the database (Autochthon's ActiveRecord backend)
 gem "i18n-active_record", "~> 1.4"
 
