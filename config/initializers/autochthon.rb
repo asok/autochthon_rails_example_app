@@ -12,10 +12,20 @@ I18n.backend = I18n::Backend::Chain.new(Autochthon.backend, I18n::Backend::Simpl
 # Path the Autochthon web app is mounted at (see config/routes.rb).
 Autochthon.mount_point = "/autochthon"
 
-# Who may use Autochthon. The callable receives the Rack request; a truthy
-# result grants access. Without it, every request outside development and
-# test gets 403. For example, with Devise:
+# Who may use Autochthon: the admin page, its API and in-context edit mode.
+# The callable receives the Rack request; a truthy result grants access.
+#
+# This demo has no users, so it trusts requests from this machine only, in
+# every environment: browse it at localhost and you are the editor; anyone
+# reaching it over the network gets 403 from the admin page and never sees
+# edit mode. A real app checks its own users instead, e.g. with Devise:
 #
 #   Autochthon.authorize = ->(request) { request.env["warden"]&.user&.admin? }
+Autochthon.authorize = ->(request) { ActionDispatch::Request.new(request.env).local? }
+
+# In-context edit mode is on by default in development (for requests the hook
+# above grants). Editors turn it on or off for their own browser with the
+# toggle at the top of the admin page, in any environment. Uncomment to start
+# with it off in development too:
 #
-# Autochthon.authorize = ->(request) { false }
+# Autochthon.edit_mode_in_development = false

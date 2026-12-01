@@ -2,5 +2,17 @@
 # stored in the database (`bin/rails autochthon:import` copies them there).
 en:
   home:
+    page_title: "Autochthon example app"
     title: "Autochthon example app"
     greeting: "Hello world"
+    admin_link: "Autochthon admin UI"
+    admin_link_title: "Edit every translation in a table"
+    newsletter:
+      heading: "Get the newsletter"
+      email_label: "Email"
+      email_placeholder: "you@example.com"
+      frequency_label: "How often"
+      frequencies:
+        weekly: "Every week"
+        monthly: "Every month"
+      subscribe: "Subscribe"
